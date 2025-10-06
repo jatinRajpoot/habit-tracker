@@ -1,18 +1,10 @@
 import os
 import tempfile
 import pytest
-import flask_restful
-import sys
-from flask import current_app
-from flask_login import LoginManager
-sys.path.append("D:\habit-tracker\habit_app\\api\database.py")
-sys.path.append("D:\habit-tracker\habit_app\\api")
+from werkzeug.security import generate_password_hash
 
-import habit_app.api as api
 from habit_app.api.api import create_app
-from habit_app.api.database import init_db,get_db
-import habit_app.api
-import habit_app.api.auth as auth_file
+from habit_app.api.database import init_db, get_db
 
 
 with open(os.path.join(os.path.dirname(__file__), 'start_data.sql'), 'rb') as f:
@@ -28,7 +20,16 @@ def app():
     with app.app_context():
         init_db(app)
         get_db().executescript(_test_data_sql)
-        #auth_file.login_manager.init_app(app)
+        db = get_db()
+        db.execute(
+            "INSERT INTO PASSWORD (username, password_hash) VALUES (?, ?)",
+            ("www", generate_password_hash("xxx")),
+        )
+        db.execute(
+            "INSERT INTO PASSWORD (username, password_hash) VALUES (?, ?)",
+            ("zzz", generate_password_hash("aaa")),
+        )
+        db.commit()
 
     yield app
 

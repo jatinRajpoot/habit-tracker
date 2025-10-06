@@ -1,5 +1,5 @@
-import {TextField, Button} from "@material-ui/core";
-import AddIcon from "@material-ui/icons/Add";
+import {TextField, Button} from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 import {useState} from "react";
 import habitTableActions from "../actions/habitTableActions"
 import '../css/HabitTable.css';

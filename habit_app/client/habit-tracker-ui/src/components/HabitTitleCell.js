@@ -1,8 +1,8 @@
 import habitTableActions from "../actions/habitTableActions";
 import '../css/HabitTable.css';
 import {useState} from "react";
-import {IconButton, TextField} from "@material-ui/core";
-import EditIcon from "@material-ui/icons/Edit";
+import {IconButton, TextField} from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
 
 function HabitTitleCell(props) {
     const habitIndex = props.habitIndex;

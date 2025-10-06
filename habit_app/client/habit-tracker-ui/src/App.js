@@ -3,9 +3,9 @@ import {useState} from "react";
 import HabitTable from "./components/HabitTable";
 import CreateUserForm from "./components/CreateUserForm";
 import LoginForm from "./components/LoginForm";
-import {AppBar,Drawer} from '@material-ui/core';
+import {AppBar,Drawer} from '@mui/material';
 
-import {BrowserRouter, Link, Route, Switch} from "react-router-dom";
+import {BrowserRouter, Link, Route, Routes} from "react-router-dom";
 import AuthActions from "./actions/AuthActions";
 import {StyledButton, StyledDrawer} from "./components/styles"
 
@@ -26,9 +26,9 @@ function App(props) {
 
   return (
     <div className="App">
-        <header class="App-header" position="fixed">Habit Tracker</header>
+        <header className="App-header" position="fixed">Habit Tracker</header>
         <BrowserRouter>
-            <div class="Nav-container">
+            <div className="Nav-container">
                 <Drawer variant="permanent" anchor="left" classes={{root:"Nav-container"}} PaperProps={{ className: "Nav-container" }}>
                     <Link to="/auth/create-account" >
                         <StyledButton>Create Account</StyledButton>
@@ -44,19 +44,12 @@ function App(props) {
                     </Link>
                 </Drawer>
             </div>
-            <div class="Content-container">
-                <Switch>
-                    <Route path="/auth/create-account">
-                        <CreateUserForm/>
-                    </Route>
-                    <Route  path="/auth/login" exact>
-                        <LoginForm logInUser = {logInUser} loggedIn={loggedIn}/>
-                    </Route>
-                    <Route path="/home">
-                        <HabitTable loggedIn = {loggedIn} logOutUser={logOutUser}/>
-                    </Route>
-
-                </Switch>
+            <div className="Content-container">
+                <Routes>
+                    <Route path="/auth/create-account" element={<CreateUserForm/>}/>
+                    <Route  path="/auth/login" exact element={<LoginForm logInUser = {logInUser} loggedIn={loggedIn}/>}/>
+                    <Route path="/home" element={<HabitTable loggedIn = {loggedIn} logOutUser={logOutUser}/>}/>
+                </Routes>
             </div>
         </BrowserRouter>
     </div>

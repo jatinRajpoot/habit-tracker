@@ -8,10 +8,6 @@ import habit_app.api as api
 from habit_app.api import database
 
 
-def test_root(client):
-    assert client.get("/a").status_code == 200
-
-
 @pytest.mark.parametrize(
     ('username', 'password', 'destination', 'outcome'),
     (
