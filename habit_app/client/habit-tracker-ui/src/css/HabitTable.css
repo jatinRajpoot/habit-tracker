@@ -1,23 +1,54 @@
 #HabitTableDiv {
-    table-layout: auto;
-    margin:2vh;
-}
-
-.HabitTitleCell {
-    column-width: 250px;
-    line-height: 60px;
-    border: inherit;
-}
-
-.MuiIconButton-root > * {
-    pointer-events: none;
+    padding: 2rem;
 }
 
 table {
-    border: 1px solid black;
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+th {
+    font-weight: 500;
+}
+
+.HabitTitleCell {
+    line-height: 1.5;
+}
+
+.MuiIconButton-root {
+    color: white;
 }
 
 .Habit-checkbox {
-    opacity:100%;
-    background-color: red;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 25px;
+    width: 25px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.Habit-checkbox:checked {
+    background-color: #8e2de2;
+}
+
+.Habit-checkbox:checked::after {
+    content: '✔';
+    color: white;
+    font-size: 18px;
 }

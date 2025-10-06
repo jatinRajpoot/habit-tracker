@@ -1,5 +1,5 @@
 #from database import get_db
-import database
+from . import database
 from flask import request,jsonify, Response
 from werkzeug.security import check_password_hash, generate_password_hash
 from flask_jwt_extended import create_access_token
@@ -24,7 +24,7 @@ class CreateAccount(Resource):  # /auth/create-account
             db.execute("INSERT INTO USER(username) values (?)", (username,))
             db.commit()
             db.execute("INSERT INTO PASSWORD(username, password_hash) values(?,?)",
-                        (username, generate_password_hash(password, "sha256")))
+                        (username, generate_password_hash(password)))
             db.commit()
             print('account created for', username)
             response = {}, 204

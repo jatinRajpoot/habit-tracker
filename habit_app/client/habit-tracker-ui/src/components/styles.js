@@ -1,24 +1,19 @@
-import {Button, Drawer, withStyles} from "@material-ui/core";
+import { styled } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+import Drawer from '@mui/material/Drawer';
 
-export const StyledButton = withStyles({
-    root:{
-        background: "black",
-        borderRadius: 3,
-        border: 1,
-        color: 'white',
-        height: 36,
-        padding: '10px 10px',
-        borderBlockColor:'white',
-    },
-    label: {
-        textTransform: 'capitalize',
-        color:'white',
-    },
-})(Button);
+export const StyledButton = styled(Button)({
+    background: "black",
+    borderRadius: 3,
+    border: '1px solid white',
+    color: 'white',
+    height: 36,
+    padding: '10px 10px',
+    textTransform: 'capitalize',
+});
 
-export const StyledDrawer = withStyles({
-    root:{
+export const StyledDrawer = styled(Drawer)({
+    '& .MuiDrawer-paper': {
         background:"black",
-        //color: "black",
     },
-})(Drawer);
+});

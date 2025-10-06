@@ -1,9 +1,9 @@
 import {useEffect, useState} from "react";
 import habitTableActions from "../actions/habitTableActions"
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import CreateHabitForm from "./CreateHabitForm";
 import HabitTableRows from "./HabitTableRows";
-import {Slide, Card, CardContent, Typography, Box} from '@material-ui/core';
+import {Slide, Card, CardContent, Typography, Box} from '@mui/material';
 import '../css/HabitTable.css';
 
 function HabitTable(props) {
@@ -31,10 +31,10 @@ function HabitTable(props) {
 
     const [formattedDates, setFormattedDates] = useState(dates.map(formatDate));
 
-    let history = useHistory();
+    const navigate = useNavigate();
 
     const reloadHabits = () => {
-        habitTableActions.getHabits(formattedDates[0],formattedDates[6], history).then((response) => {
+        habitTableActions.getHabits(formattedDates[0],formattedDates[6]).then((response) => {
             let data = response.data
             setHabits(data.habit_data);
             //console.log(habits);
@@ -43,7 +43,7 @@ function HabitTable(props) {
             //log out if unauthorized (expired token)
             if (error.response.status === 401) {
                 props.logOutUser()
-                history.push('/auth/login')
+                navigate('/auth/login')
             }
         });
     }
@@ -70,9 +70,9 @@ function HabitTable(props) {
                         </tr>
                     </thead>
                     <HabitTableRows habits={habits} setHabits={setHabits}
-                                    formattedDates={formattedDates} history={history}/>
+                                    formattedDates={formattedDates} />
                     <tfoot>
-                        <CreateHabitForm habits = {habits} setHabits = {setHabits} history={history}/>
+                        <CreateHabitForm habits = {habits} setHabits = {setHabits} />
                     </tfoot>
                 </table>
         </div>

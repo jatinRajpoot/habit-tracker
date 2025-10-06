@@ -1,4 +1,4 @@
-import {Checkbox} from "@material-ui/core";
+import {Checkbox} from "@mui/material";
 //import EditIcon from "@material-ui/icons/Edit";
 import habitTableActions from "../actions/habitTableActions";
 import '../css/HabitTable.css';

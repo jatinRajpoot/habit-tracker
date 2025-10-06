@@ -1,10 +1,9 @@
 import os
 import sys
-sys.path.append("database.py")
 from flask import Flask
 from flask_restful import Resource, Api
 from flask_jwt_extended import JWTManager
-import database
+from . import database
 #rom database import init_db, get_db
 from flask_cors import CORS
 from flask import g
@@ -25,25 +24,18 @@ def create_app(config):
 
     database.init_db(app)
 
-    @app.teardown_appcontext
-    def close_connection(exception):
-        db = getattr(g, '_database', None)
+    def close_db(e=None):
+        db = g.pop('db', None)
+
         if db is not None:
             db.close()
 
-    app.teardown_appcontext(close_connection)
+    app.teardown_appcontext(close_db)
     api = Api(app)
 
-    class HelloWorld(Resource):
-        def get(self, name):
-            return {
-                'user': 'Hello'
-            }
-
-    from auth import CreateAccount, Login
-    from habit import GetHabits, AddHabit, ModHabit
-    from habit_action import UpdateHabitActions
-    api.add_resource(HelloWorld, '/<string:name>')
+    from .auth import CreateAccount, Login
+    from .habit import GetHabits, AddHabit, ModHabit
+    from .habit_action import UpdateHabitActions
     api.add_resource(CreateAccount, '/auth/create-account')
     api.add_resource(Login, '/auth/login')
     api.add_resource(GetHabits, '/home/<string:start_date>&<string:end_date>')

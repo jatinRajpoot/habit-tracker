@@ -1,8 +1,8 @@
 import {useRef} from "react";
-import {TextField, Button} from "@material-ui/core";
+import {TextField, Button} from "@mui/material";
 import {useForm, Controller} from "react-hook-form";
 import axios from "axios";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 
 function CreateUserForm(props) {
@@ -12,7 +12,7 @@ function CreateUserForm(props) {
     const username = useRef({});
     username.current = watch("username");
     var lastSubmission = "";
-    let history = useHistory();
+    const navigate = useNavigate();
 
     //TODO: Remove console.log(data) once backend communication is working
     const onSubmit= (data) => {
@@ -21,7 +21,7 @@ function CreateUserForm(props) {
         lastSubmission = data.username;
         axios.post(`http://localhost:5000/auth/create-account`, data).then(function (response){
             console.log(response);
-            history.push("/auth/login");
+            navigate("/auth/login");
         }).catch(function (error) {
             //console.log(lastSubmission);
             setError("username",{type:"validate",message:"Username is Taken"})
@@ -29,10 +29,10 @@ function CreateUserForm(props) {
         });
     }
     return (
-        <div class="User-form-div" id="Create-User-Form-div">
+        <div className="User-form-div" id="Create-User-Form-div">
             <h1>Create New User</h1>
-            <form  onSubmit={e => e.preventDefault()} class="User-form">
-               <ul class="Form-element"><Controller
+            <form  onSubmit={e => e.preventDefault()} className="User-form">
+               <ul className="Form-element"><Controller
                     name="username"
                     control={control}
                     defaultValue=""
@@ -46,14 +46,14 @@ function CreateUserForm(props) {
                                                      />}
                /></ul>
                 {errors.username && <p>{errors.username.message}</p>}
-                <ul class="Form-element"><Controller
+                <ul className="Form-element"><Controller
                     name="password"
                     control={control}
                     defaultValue=""
                     rules={{required: true}}
                     render={({ field }) => <TextField label="Password" type="password"value={field.value} inputRef={field.ref} onChange={field.onChange} />}
                     /></ul>
-                <ul class="Form-element"><Controller
+                <ul className="Form-element"><Controller
                     name="confirm_password"
                     control={control}
                     defaultValue=""
@@ -65,7 +65,7 @@ function CreateUserForm(props) {
                 </ul>
                 <p>{errors.confirm_password && errors.confirm_password.message}</p>
 
-                <ul class="Form-element">
+                <ul className="Form-element">
                     <Button type="submit" value="submit" onClick={handleSubmit(onSubmit)}>Submit</Button>
                 </ul>
             </form>
